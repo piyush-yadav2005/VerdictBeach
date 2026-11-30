@@ -6,7 +6,7 @@ export const COMPANY_INFO = {
   email: "legal@belvo.buzz",
   phones: ["+91 8928466820"],
   address:
-    "Belvo Ventures Group, Peru Baug, Goregaon East, Mumbai, Maharashtra 400063, India",
+    "Belvo Ventures Group, 1st Floor, 271 Business Park, Model Industrial Estate, Near Virwani Industrial Estate, Off Western Express Highway, Vishveshwar Nagar, Goregaon East, Mumbai, Maharashtra 400063",
   hours: "Flexible Async + Live Founder Hours (Mon–Sat, 10 AM – 8 PM IST)",
 };
 
