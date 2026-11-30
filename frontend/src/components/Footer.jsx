@@ -38,11 +38,14 @@ const Footer = () => {
                 </Link>
               </li>
               <li className="text-slate-400 leading-relaxed">
-                Belvo Ventures Group, Peru Baug, Goregaon East, Mumbai, Maharashtra 400063, India
+                {company.address}
               </li>
               <li>
-                <a href="tel:+918928466820" className="text-white font-medium hover:text-[#C5A059] transition-colors">
-                  +91 8928466820
+                <a
+                  href={`tel:${company.phone.replace(/\s+/g, "")}`}
+                  className="text-white font-medium hover:text-[#C5A059] transition-colors"
+                >
+                  {company.phone}
                 </a>
               </li>
             </ul>
