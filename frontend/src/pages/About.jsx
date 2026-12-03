@@ -7,6 +7,24 @@ import { LogoMark } from '../components/Logo';
 import { values } from '../data/content';
 
 export default function About() {
+  const officePhotos = [
+    {
+      src: '/images/backgrounds/office-workspace-2.jpeg',
+      title: 'Executive Workspace',
+      caption: 'Resource Workspace, Andheri East, Mumbai',
+    },
+    {
+      src: '/images/backgrounds/meeting-room.jpeg',
+      title: 'Client Advisory Suites',
+      caption: 'Private consultation and deal rooms',
+    },
+    {
+      src: '/images/backgrounds/lounge-area.jpeg',
+      title: 'Collaborative Lounge',
+      caption: 'Designed for founder strategy sessions',
+    },
+  ];
+
   return (
     <>
       <PageHero
@@ -45,6 +63,37 @@ export default function About() {
                 Verdict Beach sets itself apart through transparent fixed-fee mandates, rapid commercial turnaround, and deep venture-ecosystem fluency.
               </p>
             </Reveal>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Mumbai Office Gallery */}
+      <section className="section-pad border-t border-navy/10 bg-white/50">
+        <div className="container-vb">
+          <AnimatedSection>
+            <SectionHeading
+              eyebrow="Our Workspace"
+              title="Inside our Mumbai headquarters"
+              text="Located at Resource Workspace, HMG House in MIDC, Andheri East — built for confidential client consultations and high-velocity execution."
+            />
+          </AnimatedSection>
+          <AnimatedSection stagger={0.12} className="mt-12 grid gap-6 md:grid-cols-3">
+            {officePhotos.map((photo) => (
+              <Reveal key={photo.src} className="group overflow-hidden rounded-3xl border border-navy/10 bg-white shadow-soft">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={photo.src}
+                    alt={photo.title}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="font-serif text-xl text-navy">{photo.title}</h3>
+                  <p className="mt-1 text-sm text-charcoal/70">{photo.caption}</p>
+                </div>
+              </Reveal>
+            ))}
           </AnimatedSection>
         </div>
       </section>

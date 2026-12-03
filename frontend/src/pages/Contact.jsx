@@ -4,8 +4,6 @@ import ContactForm from '../components/ContactForm';
 import AnimatedSection, { Reveal } from '../components/AnimatedSection';
 import { company } from '../config/company';
 
-// Contact details only appear once they are verified in config/company.js.
-// Until then the page relies on the form, so no placeholder text reaches visitors.
 function InfoRow({ icon: Icon, label, value, href }) {
   return (
     <li className="flex gap-4">
@@ -45,18 +43,27 @@ export default function Contact() {
       <section className="section-pad">
         <div className="container-vb grid gap-10 lg:grid-cols-12">
           <AnimatedSection className="lg:col-span-4">
-            <Reveal className="rounded-3xl bg-navy p-8 sm:p-10 lg:sticky lg:top-28">
-              <h2 className="font-serif text-3xl !text-ivory">Before you send</h2>
-              <ul className="mt-6 space-y-4 text-[15px] leading-relaxed text-ivory/85">
-                <li>You will receive a confirmation email with a reference number.</li>
-                <li>Please don&rsquo;t include confidential documents or sensitive personal details until we have spoken.</li>
-                <li>General information on this website is not legal advice.</li>
-              </ul>
-              {rows.length > 0 && (
-                <ul className="mt-10 space-y-6 border-t border-ivory/15 pt-8">
-                  {rows.map((r) => <InfoRow key={r.label} {...r} />)}
+            <Reveal className="overflow-hidden rounded-3xl bg-navy lg:sticky lg:top-28">
+              <div className="aspect-[16/10] w-full overflow-hidden border-b border-ivory/10">
+                <img
+                  src="/images/backgrounds/office-workspace-1.jpeg"
+                  alt="Verdict Beach Mumbai Office at Resource Workspace"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="p-8 sm:p-10">
+                <h2 className="font-serif text-3xl !text-ivory">Before you send</h2>
+                <ul className="mt-6 space-y-4 text-[15px] leading-relaxed text-ivory/85">
+                  <li>You will receive a confirmation email with a reference number.</li>
+                  <li>Please don&rsquo;t include confidential documents or sensitive personal details until we have spoken.</li>
+                  <li>General information on this website is not legal advice.</li>
                 </ul>
-              )}
+                {rows.length > 0 && (
+                  <ul className="mt-10 space-y-6 border-t border-ivory/15 pt-8">
+                    {rows.map((r) => <InfoRow key={r.label} {...r} />)}
+                  </ul>
+                )}
+              </div>
             </Reveal>
           </AnimatedSection>
 
